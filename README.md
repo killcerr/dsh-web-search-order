@@ -20,10 +20,10 @@ dsh plugin --profile web add github:killcerr/dsh-web-search-order
 
 包内自带 `cordis.patch.yml`，`dsh plugin` 会把它追加进该 profile 的 `dsh.profile.bundles`，启动时把 `web.searchProvider` 指到本插件并挂上路由行。重启 DSH 生效。
 
-本地开发用路径装。`link:` 装法改完源码重启即可，不必重装：
+本地开发用路径装（在插件仓库根目录执行）。`link:` 装法改完源码重启即可，不必重装：
 
 ```powershell
-dsh plugin --profile web add C:\path\to\dsh-web-search-order
+dsh plugin --profile web add .
 ```
 
 更新就是重跑同一条命令；要锁版本在 spec 后面加 `#v0.1.0`。
@@ -39,20 +39,22 @@ bundle 是按 profile 的，多个 profile 就各装一次。想让机器上所�
 | `0.1.5` 线（alpha / rc） | 支持 | `settings.yaml` 的 `web-search-order:` 小节（热生效）或行 `config` |
 | `0.1.6` 线（alpha） | 支持 | 行 `config`（设置页编辑写回 profile patch） |
 | `0.1.7` 线（alpha / rc） | 支持，已在 `0.1.7-rc.2` 上实测 | 行 `config`（设置页编辑写回 profile patch） |
+| `0.2.2` 线（rc） | 支持，已在桌面版 `0.2.2-rc.5` 上实测 | 行 `config`（设置页编辑写回 profile patch） |
 
-声明范围（`dsh.engines.dsh` 与 `dsh-web` peer）：
+声明范围（`engines.dsh`（镜像到 `dsh.engines.dsh`）与 `dsh-web` peer）：
 
 ```
->=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0
+>=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.2-0 <0.3.0
 ```
 
-三条子句缺一不可。semver 规定：**带预发布标签的版本，只有当比较器集合里存在同一
+前三条子句缺一不可；第四条声明已验证的 0.2.2 线。semver 规定：**带预发布标签的版本，只有当比较器集合里存在同一
 `[major, minor, patch]` 元组的比较器时才能被满足**。只写 0.1.5 和 0.1.7 两条，整条
 `0.1.6-*` 线会被静默排除。
 
-`0.2.0` 起不声明兼容。
+`0.2.0` / `0.2.1` 与 `0.3.0` 起不声明兼容。DSH `0.2.2` 的 app-boot 读顶层 `engines.dsh`，
+旧插件管理器读 `dsh.engines.dsh`，两处保持一致。
 
-> **`0.1.7` 线上 `settings.yaml` 不再生效。** 那条线把 `ctx.settings` 换成了 `SettingsForms`：
+> **`0.1.7` 与 `0.2.2` 线上 `settings.yaml` 不再生效。** 这些线把 `ctx.settings` 换成了 `SettingsForms`：
 > 插件不再注册 `settings.yaml` 小节，而是由宿主把本插件**行自己的 `Config`** 投影成设置页，
 > 编辑结果写回 profile 的 `cordis.patch.yml`。所以配置请写在**行 `config`** 里（或用设置页）。
 > 这是宿主的行为，不是插件的降级。

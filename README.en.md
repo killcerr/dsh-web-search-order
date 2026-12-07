@@ -20,10 +20,10 @@ dsh plugin --profile web add github:killcerr/dsh-web-search-order
 
 The package ships its own `cordis.patch.yml`, and `dsh plugin` appends it to the profile's `dsh.profile.bundles`. At boot that patch points `web.searchProvider` at this plugin and mounts the router row. Restart DSH to take effect.
 
-For local development, install from a path. `link:` means source edits need a restart, not a reinstall:
+For local development, install from a path (run this in the plugin repository root). `link:` means source edits need a restart, not a reinstall:
 
 ```powershell
-dsh plugin --profile web add C:\path\to\dsh-web-search-order
+dsh plugin --profile web add .
 ```
 
 Updating is the same command again; pin a version by appending `#v0.1.0`.
@@ -39,21 +39,23 @@ Bundles are per profile, so install once per profile. To cover every profile on 
 | `0.1.5` line (alpha / rc) | supported | the `web-search-order:` section of `settings.yaml` (live) or the row `config` |
 | `0.1.6` line (alpha) | supported | the row `config` (Settings-page edits write back to the profile patch) |
 | `0.1.7` line (alpha / rc) | supported; verified on `0.1.7-rc.2` | the row `config` (Settings-page edits write back to the profile patch) |
+| `0.2.2` line (rc) | supported; verified on Desktop `0.2.2-rc.5` | the row `config` (Settings-page edits write back to the profile patch) |
 
-Declared range (`dsh.engines.dsh`, and the `dsh-web` peer):
+Declared range (`engines.dsh` (mirrored under `dsh.engines.dsh`), and the `dsh-web` peer):
 
 ```
->=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0
+>=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.2-0 <0.3.0
 ```
 
-All three clauses are load-bearing. Under semver, **a version carrying a prerelease tag only
+The first three clauses are load-bearing; the fourth declares the verified 0.2.2 line. Under semver, **a version carrying a prerelease tag only
 satisfies a comparator set when some comparator in that set sits on the same
 `[major, minor, patch]` tuple**, so an 0.1.5/0.1.7-only union silently excludes the whole `0.1.6`
 line.
 
-`0.2.0` and up are not claimed.
+`0.2.0` / `0.2.1` and `0.3.0` and up are not claimed. DSH `0.2.2` app-boot reads the top-level
+`engines.dsh`; older plugin managers read `dsh.engines.dsh`, so both blocks declare the same range.
 
-> **On the `0.1.7` line `settings.yaml` no longer applies.** That line replaced `ctx.settings` with
+> **On the `0.1.7` and `0.2.2` lines `settings.yaml` no longer applies.** That line replaced `ctx.settings` with
 > `SettingsForms`: the plugin no longer registers a `settings.yaml` section, and the host instead
 > projects this plugin's **own row `Config`** into the Settings page, writing edits back to the
 > profile's `cordis.patch.yml`. Put configuration in the **row `config`** (or use the Settings page).

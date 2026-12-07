@@ -1,6 +1,6 @@
 {
   "name": "dsh-web-search-order",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "DSH plugin: ordered web-search provider fallback (omp-style webSearchOrder) over the providers already registered in ctx.web",
   "keywords": [
     "dsh-plugin",
@@ -26,7 +26,8 @@
   },
   "type": "module",
   "engines": {
-    "node": ">=22.19.0"
+    "node": ">=22.19.0",
+    "dsh": ">=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.2-0 <0.3.0"
   },
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -49,7 +50,7 @@
       "patch": "./cordis.patch.yml"
     },
     "engines": {
-      "dsh": ">=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0"
+      "dsh": ">=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.2-0 <0.3.0"
     }
   },
   "scripts": {
@@ -60,7 +61,7 @@
     "@deepseek-ai/schemastery": "^3.18.3"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-web": ">=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0",
+    "@deepseek-ai/dsh-web": ">=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.2-0 <0.3.0",
     "@deepseek-ai/cordis": "^4.0.2"
   },
   "peerDependenciesMeta": {
